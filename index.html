@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>速読英単語必修編（８訂版）頻出単語練習クイズ②</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">Vocabulary Practice</p>
+        <h1 id="quizTitle">速読英単語必修編（８訂版）頻出単語練習クイズ②</h1>
+        <p class="hero__lead">範囲を指定して、順番通りまたはランダムで四択練習ができます。解答直後に正誤と例文が表示され、何度でも解き直せます。</p>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel panel--setup" id="setupPanel">
+        <div class="panel__header">
+          <h2>学習設定</h2>
+          <span class="chip">別サイト版</span>
+        </div>
+
+        <div class="setup-grid">
+          <label class="field">
+            <span>開始番号</span>
+            <input type="number" id="startInput" min="501" max="1552" value="501" />
+          </label>
+
+          <label class="field">
+            <span>終了番号</span>
+            <input type="number" id="endInput" min="501" max="1552" value="550" />
+          </label>
+        </div>
+
+        <div class="mode-block">
+          <p class="mode-block__label">出題順</p>
+          <div class="segmented" role="group" aria-label="出題順">
+            <button type="button" class="segmented__btn is-active" data-mode="sequential">順番通り</button>
+            <button type="button" class="segmented__btn" data-mode="random">ランダム</button>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <p><strong>出題範囲：</strong><span id="rangeHint">501〜1552</span></p>
+          <p>このサイトでは、501〜1552の範囲から学習できます。</p>
+        </div>
+
+        <div class="setup-actions">
+          <button class="primary-btn" id="startBtn">この条件で開始</button>
+        </div>
+
+        <p class="setup-error" id="setupError" aria-live="polite"></p>
+      </section>
+
+      <section class="panel panel--quiz hidden" id="quizPanel">
+        <div class="quiz-topbar">
+          <div>
+            <p class="mini-label">進捗</p>
+            <p class="progress-text"><span id="progressNow">1</span> / <span id="progressTotal">50</span></p>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="topbar-buttons">
+            <button type="button" class="ghost-btn" id="restartBtn">同じ条件でやり直す</button>
+            <button type="button" class="ghost-btn" id="backToSetupBtn">範囲を選び直す</button>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-card__header">
+            <div>
+              <p class="mini-label">問題</p>
+              <p class="question-text">次の英単語の正しい意味を選択してください。</p>
+            </div>
+            <div class="question-meta">
+              <span class="badge" id="seqBadge">No. 501</span>
+              <button type="button" class="audio-btn" id="audioBtn" title="音声を再生">🔊 音声</button>
+            </div>
+          </div>
+
+          <div class="word-wrap">
+            <span class="word" id="wordDisplay">tie</span>
+          </div>
+
+          <div class="choices" id="choicesContainer"></div>
+
+          <div class="feedback hidden" id="feedbackBox">
+            <div class="feedback__title" id="feedbackTitle"></div>
+            <p class="feedback__answer" id="feedbackAnswer"></p>
+
+            <div class="example-card">
+              <p class="example-card__label">例文</p>
+              <p class="example-card__en" id="exampleText"></p>
+              <p class="example-card__ja" id="translationText"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="secondary-btn" id="prevBtn">前へ</button>
+          <button type="button" class="primary-btn" id="nextBtn">次へ</button>
+        </div>
+      </section>
+
+      <section class="panel panel--result hidden" id="resultPanel">
+        <div class="result-icon">✓</div>
+        <h2>この範囲を解き終えました</h2>
+        <p class="result-summary" id="resultSummary"></p>
+        <div class="result-actions">
+          <button class="primary-btn" id="resultRestartBtn">同じ条件でもう一度</button>
+          <button class="ghost-btn" id="resultBackBtn">別の範囲を選ぶ</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
